@@ -208,6 +208,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   .mobcta{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:85;justify-content:center}
   .hud .tc{display:none}
   nav a.mono.hide{display:none}
+  .scrollhint{display:none}
+  .hero .top{flex-direction:column;gap:6px;font-size:10px}
+  .hero .mask{padding-top:22vh}
+  .hero .mask h1{font-size:27vw}
+  .mobcta{opacity:0;transform:translateY(120%);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+  body.scrolled .mobcta{opacity:1;transform:none}
+  .hero .over{padding-bottom:110px}
 }
 @media (prefers-reduced-motion:reduce){#grain,.marq{animation:none}.btn.pulse{animation:none}}
 </style>

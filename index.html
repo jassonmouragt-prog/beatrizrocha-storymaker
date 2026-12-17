@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beatriz Rocha — Storymaker · Fortaleza</title>
+<meta name="claude:search" content="Landing page de uma storymaker de eventos com abertura animada estilo gravação, portfólio em formato de stories e coberturas para casamentos e 15 anos. Visual noturno vinho e magenta com tipografia serifada.">
+<meta name="description" content="Cobertura storymaker para casamentos, 15 anos e aniversários em Fortaleza. Seu evento contado em tempo real.">
+<meta property="og:image" content="media/r3.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#140a12;--bg2:#1f0f1b;--ink:#f7ece4;--mute:#bfa8b2;--mag:#e3287c;--mag2:#ff5fa2;--champ:#f0d3b8;--line:rgba(247,236,228,.14);--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:"Inter Tight",system-ui,sans-serif;font-weight:400;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background-color .8s var(--ease)}
+body.loading{overflow:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.serif{font-family:"Instrument Serif",serif;font-weight:400}
+.mono{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+em{font-style:italic;color:var(--champ)}
+.wrap{width:min(1280px,92vw);margin:0 auto}
+
+/* grain + vignette */
+#grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:90;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:89;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
+
+/* rec HUD */
+.hud{position:fixed;z-index:80;inset:18px;pointer-events:none}
+.hud i{position:absolute;width:22px;height:22px;border-color:rgba(247,236,228,.45);border-style:solid}
+.hud i:nth-child(1){top:0;left:0;border-width:1px 0 0 1px}.hud i:nth-child(2){top:0;right:0;border-width:1px 1px 0 0}
+.hud i:nth-child(3){bottom:0;left:0;border-width:0 0 1px 1px}.hud i:nth-child(4){bottom:0;right:0;border-width:0 1px 1px 0}
+.hud .rec{position:absolute;top:2px;left:36px;display:flex;gap:10px;align-items:center;color:var(--ink)}
+.hud .rec b{width:8px;height:8px;border-radius:50%;background:var(--mag);box-shadow:0 0 12px var(--mag);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.hud .tc{position:absolute;top:2px;right:36px}
+.hud .prog{position:absolute;bottom:4px;left:36px;right:36px;height:2px;background:var(--line)}
+.hud .prog span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mag),var(--champ))}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;justify-content:space-between;align-items:center;padding:44px 4vw 14px;mix-blend-mode:difference;transition:padding .6s var(--ease)}
+.topblur{position:fixed;top:0;left:0;right:0;height:110px;z-index:69;pointer-events:none;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);background:linear-gradient(180deg,rgba(20,10,18,.75),rgba(20,10,18,0));-webkit-mask:linear-gradient(180deg,#000 55%,transparent);mask:linear-gradient(180deg,#000 55%,transparent);opacity:0;transform:translateY(-30px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+body.scrolled .topblur{opacity:1;transform:none}
+body.scrolled nav{mix-blend-mode:normal;padding-top:40px}
+nav .logo{font-family:"Instrument Serif";font-size:26px;letter-spacing:-.01em}
+nav .logo em{color:inherit}
+nav a.mono{padding:10px 0}
+
+/* preloader */
+#pre{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center}
+#pre .box{text-align:center}
+#pre .count{font-family:"JetBrains Mono";font-size:clamp(40px,9vw,120px);letter-spacing:-.02em;font-weight:500}
+#pre .count b{color:var(--mag)}
+#pre .lab{margin-top:12px;color:var(--mute);display:flex;gap:10px;justify-content:center;align-items:center}
+#pre .lab b{width:8px;height:8px;border-radius:50%;background:var(--mag);animation:blink 1s infinite}
+#pre .bars{display:flex;gap:4px;width:min(320px,70vw);margin:28px auto 0}
+#pre .bars span{flex:1;height:2px;background:var(--line);overflow:hidden}
+#pre .bars span i{display:block;height:100%;width:0;background:var(--ink)}
+.curtain{position:fixed;inset:0;z-index:199;background:var(--mag);transform:scaleY(0);transform-origin:bottom;pointer-events:none}
+
+/* HERO */
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .mask{position:absolute;inset:0;background:var(--bg);mix-blend-mode:multiply;display:grid;place-items:start center;padding-top:15vh;will-change:transform;transform-origin:50% 30%}
+.hero .mask h1{font-family:"Instrument Serif";color:#fff;font-size:clamp(80px,21vw,340px);line-height:.8;letter-spacing:-.045em;text-align:center;white-space:nowrap}
+.hero .over{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:120px 4vw 70px;pointer-events:none}
+.hero .bottom{position:relative;padding-top:28px;border-top:1px solid var(--line)}
+.hero .bottom::before{content:"";position:absolute;inset:-120px -4vw -70px;background:linear-gradient(0deg,rgba(20,10,18,.92),transparent);z-index:-1}
+.hero .sub{display:block;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--champ);margin-bottom:14px}
+.scrollhint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--mute)}
+.scrollhint i{width:1px;height:40px;background:linear-gradient(var(--mag),transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero .over>*{pointer-events:auto}
+.hero .top{display:flex;justify-content:space-between;color:var(--mute)}
+.hero .bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;align-items:end}
+.hero .tag{font-family:"Instrument Serif";font-size:clamp(28px,3.4vw,52px);line-height:1.02;letter-spacing:-.01em;max-width:16ch}
+.hero .right{justify-self:end;text-align:right;display:flex;flex-direction:column;gap:18px;align-items:flex-end}
+.hero .right p{color:var(--mute);max-width:34ch;line-height:1.5;font-size:15px}
+.word{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.word>span{display:inline-block}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:18px 28px;border-radius:999px;background:var(--mag);color:#fff;font-weight:500;font-size:15px;overflow:hidden;isolation:isolate;will-change:transform}
+.btn::before{content:"";position:absolute;inset:0;background:var(--champ);border-radius:50%;transform:translateY(101%) scale(1.4);transition:transform .7s var(--ease);z-index:-1}
+.btn:hover{color:var(--bg)}.btn:hover::before{transform:translateY(0) scale(1.4)}
+.btn .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.pulse{box-shadow:0 0 0 0 rgba(227,40,124,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 22px rgba(227,40,124,0)}100%{box-shadow:0 0 0 0 rgba(227,40,124,0)}}
+
+section{position:relative}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--mute);margin-bottom:28px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--mag)}
+h2{font-family:"Instrument Serif";font-weight:400;font-size:clamp(44px,7vw,112px);line-height:.92;letter-spacing:-.03em}
+
+/* MANIFESTO */
+.manif{padding:22vh 0 18vh}
+.manif .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:6vw;align-items:center}
+.story{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 40px 120px -40px rgba(227,40,124,.45)}
+.story img,.story video{width:100%;height:100%;object-fit:cover}
+.story .bars{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:2}
+.story .bars span{flex:1;height:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.story .bars span i{display:block;height:100%;width:0;background:#fff}
+.story .who{position:absolute;top:24px;left:14px;z-index:2;display:flex;gap:8px;align-items:center;font-size:12px;font-weight:500}
+.story .who img{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--mag)}
+.story .live{position:absolute;bottom:14px;left:14px;z-index:2;background:var(--mag);padding:4px 8px;border-radius:4px;font-size:10px}
+.manif .txt p.big{font-family:"Instrument Serif";font-size:clamp(30px,3.6vw,56px);line-height:1.08;letter-spacing:-.015em}
+.manif .txt p.big .w{opacity:.14;transition:none}
+.manif .txt p.small{margin-top:36px;color:var(--mute);max-width:46ch;line-height:1.6}
+
+/* PROCESS (pinned timeline) */
+.proc{height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:var(--bg2)}
+.proc .head{display:flex;justify-content:space-between;align-items:end;margin-bottom:6vh}
+.tl{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}
+.tl .ruler{height:28px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 20px);display:flex;justify-content:space-between;padding:6px 4vw 0;color:var(--mute)}
+.tl .track{display:flex;width:max-content;padding:28px 4vw 34px;gap:18px}
+.clip{width:min(520px,80vw);min-height:320px;transition:border-color .4s,background .4s,transform .6s var(--ease),opacity .4s;opacity:.45;border-radius:16px;padding:28px;background:linear-gradient(160deg,rgba(227,40,124,.16),rgba(240,211,184,.04));border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.clip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;opacity:.35;background:repeating-linear-gradient(90deg,var(--champ) 0 2px,transparent 2px 6px);-webkit-mask:linear-gradient(0deg,#000,transparent);mask:linear-gradient(0deg,#000,transparent)}
+.clip .n{display:flex;justify-content:space-between;color:var(--mute)}
+.clip.on{opacity:1;border-color:var(--mag);background:linear-gradient(160deg,rgba(227,40,124,.32),rgba(240,211,184,.06));transform:translateY(-8px)}
+.counter{font-family:'Instrument Serif';font-size:clamp(60px,8vw,120px);line-height:.8;color:var(--mag)}
+.counter small{font-size:.35em;color:var(--mute)}
+.hint{display:flex;align-items:center;gap:10px;color:var(--mute)}
+.hint b{display:inline-block;animation:nudge 1.4s infinite}
+@keyframes nudge{50%{transform:translateX(8px)}}
+.pbar{height:2px;background:var(--line);margin:4vh 4vw 0}.pbar span{display:block;height:100%;width:0;background:var(--mag)}
+.clip h3{font-family:"Instrument Serif";font-weight:400;font-size:44px;letter-spacing:-.02em;margin-top:40px}
+.clip p{color:var(--mute);line-height:1.55;margin-top:10px;max-width:34ch}
+.playhead{position:absolute;top:0;bottom:0;left:4vw;width:2px;background:var(--mag);box-shadow:0 0 18px var(--mag);z-index:3}
+.playhead::before{content:"";position:absolute;top:-1px;left:-7px;border:8px solid transparent;border-top:10px solid var(--mag)}
+
+/* PORTFOLIO horizontal */
+.port{height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.port .head{display:flex;justify-content:space-between;align-items:end;margin-bottom:5vh;gap:4vw}
+.port .head p{color:var(--mute);max-width:36ch;line-height:1.55}
+.reel{display:flex;gap:22px;padding:0 4vw;width:max-content;align-items:center}
+.reel .story{width:min(360px,66vw);flex:none;cursor:pointer;transition:transform .8s var(--ease),filter .8s var(--ease)}
+.reel .story .cap{position:absolute;left:14px;right:14px;bottom:16px;z-index:2;font-family:"Instrument Serif";font-size:24px;line-height:1.05;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.reel .story .cap small{display:block;font-family:"JetBrains Mono";font-size:10px;letter-spacing:.14em;margin-bottom:6px;color:var(--champ)}
+.reel .story::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,10,18,.85),transparent 45%);z-index:1}
+.reel:hover .story{filter:blur(3px) brightness(.55);transform:scale(.96)}
+.reel .story:hover{filter:none;transform:scale(1.04)}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:150;background:rgba(10,5,9,.92);backdrop-filter:blur(18px);display:none;place-items:center}
+#lb.on{display:grid}
+#lb .story{height:min(88vh,900px);width:auto;aspect-ratio:9/16;cursor:default}
+#lb .nav{position:absolute;inset:0;display:flex}
+#lb .nav div{flex:1;cursor:pointer}
+#lb .x{position:absolute;top:28px;right:32px;z-index:3;font-size:28px;cursor:pointer;background:none;border:0;color:var(--ink)}
+#lb .snd{position:absolute;bottom:22px;right:16px;z-index:3;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:8px 12px;cursor:pointer}
+
+/* SERVICES */
+.serv{padding:20vh 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8vh}
+.card{position:relative;padding:34px 30px 30px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.02);min-height:340px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transform-style:preserve-3d;transition:border-color .5s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--x,50%) var(--y,50%),rgba(227,40,124,.25),transparent 45%);opacity:0;transition:opacity .4s}
+.card:hover{border-color:rgba(227,40,124,.5)}.card:hover::before{opacity:1}
+.card .k{display:flex;justify-content:space-between;color:var(--mute)}
+.card h3{font-family:"Instrument Serif";font-weight:400;font-size:38px;line-height:1;letter-spacing:-.02em;margin:46px 0 12px}
+.card p{color:var(--mute);line-height:1.55}
+.card ul{list-style:none;margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.card li{font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:999px}
+
+/* SOCIAL */
+.social{padding:8vh 0 18vh;overflow:hidden}
+.marq{display:flex;gap:18px;width:max-content;animation:mq 50s linear infinite}
+.marq.rev{animation-direction:reverse;margin-top:18px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.dm{width:360px;padding:20px 22px;border-radius:22px 22px 22px 6px;background:var(--bg2);border:1px solid var(--line)}
+.dm .h{display:flex;gap:10px;align-items:center;color:var(--mute);margin-bottom:12px}
+.dm .h b{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--mag),var(--champ))}
+.dm p{line-height:1.5}
+.dm.ph p{color:var(--mute);font-style:italic}
+
+/* ANCHOR */
+.anchor{height:100vh;display:grid;place-items:center;overflow:hidden;text-align:center}
+.anchor h2{font-size:clamp(56px,12vw,210px);line-height:.88}
+.anchor h2 .l{display:block}
+
+/* CTA */
+.cta{padding:20vh 0 8vh;overflow:hidden}
+.cta h2{font-size:clamp(56px,10vw,170px)}
+.cta .row{display:flex;justify-content:space-between;align-items:end;gap:4vw;flex-wrap:wrap;margin-top:6vh}
+.cta .row p{color:var(--mute);max-width:40ch;line-height:1.6}
+.bigmarq{margin-top:16vh;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;overflow:hidden}
+.bigmarq{border:0;padding:0}.bigmarq .marq{animation:none;gap:4vw;font-family:"Instrument Serif";font-size:clamp(70px,15vw,260px);line-height:1;white-space:nowrap;padding:1vh 0;letter-spacing:-.03em}
+.bigmarq .marq+.marq{border-top:1px solid var(--line)}
+.bigmarq .marq span.o{-webkit-text-stroke:1.5px var(--champ);color:transparent;font-style:italic}
+.bigmarq .marq span.dot{color:var(--mag);-webkit-text-stroke:0;font-style:normal}
+.bigmarq .marq span.o{color:var(--mag);font-style:italic}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:40px 4vw 60px;color:var(--mute)}
+
+/* cursor */
+#cur{position:fixed;top:0;left:0;z-index:300;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ink);pointer-events:none;mix-blend-mode:difference;display:grid;place-items:center;transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease),background .3s}
+#cur span{font-family:"JetBrains Mono";font-size:10px;letter-spacing:.12em;color:#000;opacity:0;transition:opacity .2s}
+#cur.big{width:92px;height:92px;margin:-46px 0 0 -46px;background:var(--champ);mix-blend-mode:normal}
+#cur.big span{opacity:1}
+@media (hover:none){#cur{display:none}}
+
+.mobcta{display:none}
+@media (max-width:860px){
+  .hero .bottom{grid-template-columns:1fr}.hero .right{justify-self:start;text-align:left;align-items:flex-start}
+  .manif .grid{grid-template-columns:1fr}.manif .story{max-width:280px}
+  .cards{grid-template-columns:1fr}
+  .mobcta{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:85;justify-content:center}
+  .hud .tc{display:none}
+  nav a.mono.hide{display:none}
+}
+@media (prefers-reduced-motion:reduce){#grain,.marq{animation:none}.btn.pulse{animation:none}}
+</style>
+</head>
+<body class="loading">
+<div id="grain"></div><div class="vig"></div>
+<div id="cur"><span>▶ PLAY</span></div>
+
+<div id="pre"><div class="box">
+  <div class="count"><b>●</b> <span id="tc">00:00:00</span></div>
+  <div class="lab mono"><b></b> Gravando ao vivo · Fortaleza</div>
+  <div class="bars"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+</div></div>
+<div class="curtain"></div>
+
+<div class="hud"><i></i><i></i><i></i><i></i>
+  <div class="rec mono"><b></b>REC</div>
+  <div class="tc mono" id="hudtc">00:00:00:00</div>
+  <div class="prog"><span id="prog"></span></div>
+</div>
+
+<div class="topblur"></div>
+<nav>
+  <a href="#" class="logo">Bia <em>Rocha</em></a>
+  <a href="#portfolio" class="mono hide">Portfólio</a>
+  <a href="#servicos" class="mono hide">Coberturas</a>
+  <a href="https://ig.me/m/beatrizrocha.storymaker" target="_blank" class="mono">Reservar data ↗</a>
+</nav>
+
+<header class="hero">
+  <video src="media/v1.mp4" poster="media/v1.jpg" autoplay muted loop playsinline></video>
+  <div class="mask"><h1>Beatriz</h1></div>
+  <div class="over">
+    <div class="top mono"><span>Storymaker · Videomaker mobile</span><span>Fortaleza — CE</span></div>
+    <div class="bottom">
+      <div><span class="sub">Storymaker de eventos</span><p class="tag split">A sua noite contada <em>enquanto</em> ela acontece.</p></div>
+      <div class="right">
+        <p>Cobertura de stories em tempo real para casamentos, 15 anos e aniversários. Quem não pôde ir assiste ao vivo. Quem foi revive no dia seguinte.</p>
+        <a class="btn pulse mag" href="https://ig.me/m/beatrizrocha.storymaker" target="_blank"><span class="dot"></span>Consultar minha data</a>
+      </div>
+    </div>
+  </div>
+  <div class="scrollhint mono"><span>Role para assistir</span><i></i></div>
+</header>
+
+<section class="manif">
+  <div class="wrap grid">
+    <div class="story" data-par>
+      <div class="bars"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+      <div class="who"><img src="media/avatar.jpg" alt="">beatrizrocha.storymaker</div>
+      <img src="media/avatar.jpg" alt="Beatriz Rocha">
+      <div class="live mono">Ao vivo</div>
+    </div>
+    <div class="txt">
+      <div class="eyebrow mono">Quem grava a sua história</div>
+      <p class="big scrub">Eu fico no meio da festa, celular na mão e olho no detalhe, para que o abraço do pai, a entrada da debutante e o “sim” no altar <em>apareçam no mesmo minuto</em> em que acontecem.</p>
+      <p class="small">Sou a Beatriz, storymaker em Fortaleza. Meu trabalho não substitui o fotógrafo nem o filme: é a camada do agora, vertical, espontânea e pronta para circular, que faz convidados, família e fornecedores sentirem a noite junto com você.</p>
+    </div>
+  </div>
+</section>
+
+<section class="proc" id="processo">
+  <div class="wrap head">
+    <div><div class="eyebrow mono">Como funciona</div><h2>Do roteiro<br>ao <em>último</em> story.</h2></div>
+    <div style="text-align:right"><div class="counter" id="pc">01<small> / 05</small></div><div class="hint mono">Role para avançar <b>→</b></div></div>
+  </div>
+  <div class="tl">
+    <div class="playhead"></div>
+    <div class="ruler mono"><span>00:00</span><span>02:00</span><span>04:00</span><span>06:00</span><span>08:00</span><span>10:00</span></div>
+    <div class="track">
+      <div class="clip"><div class="n mono"><span>01 / Conversa</span><span>Antes</span></div><div><h3>Briefing</h3><p>Entendo a sua festa, as pessoas que importam e os momentos que não podem passar.</p></div></div>
+      <div class="clip"><div class="n mono"><span>02 / Roteiro</span><span>Antes</span></div><div><h3>Roteiro da noite</h3><p>Alinho com cerimonial e fornecedores a ordem das cenas: making of, entrada, valsa, festa.</p></div></div>
+      <div class="clip"><div class="n mono"><span>03 / Ao vivo</span><span>Durante</span></div><div><h3>Cobertura em tempo real</h3><p>Stories publicados durante o evento, com direção leve para tudo parecer natural.</p></div></div>
+      <div class="clip"><div class="n mono"><span>04 / Corte</span><span>Depois</span></div><div><h3>Edição express</h3><p>Reels com trilha, ritmo e legenda para postar enquanto a festa ainda está na boca do povo.</p></div></div>
+      <div class="clip"><div class="n mono"><span>05 / Entrega</span><span>Depois</span></div><div><h3>Todo o material</h3><p>Arquivos organizados para você, sua família e os fornecedores marcarem e repostarem.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="port" id="portfolio">
+  <div class="wrap head">
+    <div><div class="eyebrow mono">Portfólio ao vivo</div><h2>Noites que<br>viraram <em>stories</em>.</h2></div>
+    <div style="text-align:right"><div class="counter" id="rc">01<small> / 08</small></div><p style="margin-top:10px">Passe o mouse para assistir e clique para abrir como stories, com som.</p><div class="hint mono" style="justify-content:flex-end;margin-top:10px">Role para avançar <b>→</b></div></div>
+  </div>
+  <div class="reel" id="reel">
+    <div class="story" data-v="media/v1.mp4"><div class="bars"><span><i></i></span></div><video src="media/v1.mp4" poster="media/v1.jpg" muted loop playsinline preload="metadata"></video><div class="cap"><small>15 anos</small>A emoção de uma debutante</div></div>
+    <div class="story" data-i="media/r3.jpg"><div class="bars"><span><i></i></span></div><img src="media/r3.jpg" alt="" loading="lazy"><div class="cap"><small>15 anos</small>Uma princesa na escada</div></div>
+    <div class="story" data-v="media/v2.mp4"><div class="bars"><span><i></i></span></div><video src="media/v2.mp4" poster="media/v2.jpg" muted loop playsinline preload="metadata"></video><div class="cap"><small>Casamento</small>A noiva, antes do “sim”</div></div>
+    <div class="story" data-i="media/r1.jpg"><div class="bars"><span><i></i></span></div><img src="media/r1.jpg" alt="" loading="lazy"><div class="cap"><small>15 anos</small>O abraço que ninguém ensaia</div></div>
+    <div class="story" data-v="media/v3.mp4"><div class="bars"><span><i></i></span></div><video src="media/v3.mp4" poster="media/v3.jpg" muted loop playsinline preload="metadata"></video><div class="cap"><small>Casamento</small>Wedding day, em tempo real</div></div>
+    <div class="story" data-i="media/r6.jpg"><div class="bars"><span><i></i></span></div><img src="media/r6.jpg" alt="" loading="lazy"><div class="cap"><small>Detalhes</small>O que vem antes da festa</div></div>
+    <div class="story" data-i="media/r7.jpg"><div class="bars"><span><i></i></span></div><img src="media/r7.jpg" alt="" loading="lazy"><div class="cap"><small>Casamento</small>A última luz do dia</div></div>
+    <div class="story" data-i="media/r11.jpg"><div class="bars"><span><i></i></span></div><img src="media/r11.jpg" alt="" loading="lazy"><div class="cap"><small>Casamento</small>Entrada da noiva</div></div>
+  </div>
+  <div class="pbar"><span id="rbar"></span></div>
+</section>
+
+<section class="serv" id="servicos">
+  <div class="wrap">
+    <div class="eyebrow mono">Coberturas</div>
+    <h2>Para cada noite,<br>uma <em>forma</em> de contar.</h2>
+    <div class="cards">
+      <div class="card"><div class="k mono"><span>01</span><span>Mais pedido</span></div><div><h3>Storymaker de evento</h3><p>Cobertura completa em stories durante a festa, do making of à pista.</p><ul><li>Tempo real</li><li>Bastidores</li><li>Marcação de fornecedores</li></ul></div></div>
+      <div class="card"><div class="k mono"><span>02</span><span>XV</span></div><div><h3>15 anos</h3><p>Entrada, valsa, surpresas e a família, contados com o brilho que a data merece.</p><ul><li>Making of</li><li>Valsa</li><li>Reels da noite</li></ul></div></div>
+      <div class="card"><div class="k mono"><span>03</span><span>Wedding</span></div><div><h3>Casamentos</h3><p>Da noiva se arrumando ao último brinde, em tempo real para quem ama vocês.</p><ul><li>Cerimônia</li><li>Recepção</li><li>Detalhes</li></ul></div></div>
+      <div class="card"><div class="k mono"><span>04</span><span>Família</span></div><div><h3>Aniversários e 1 aninho</h3><p>A festa das crianças registrada com leveza, sem tirar ninguém do momento.</p><ul><li>Decoração</li><li>Parabéns</li><li>Convidados</li></ul></div></div>
+      <div class="card"><div class="k mono"><span>05</span><span>Pós-evento</span></div><div><h3>Reels express</h3><p>Vídeos editados com trilha e ritmo, prontos para publicar nos dias seguintes.</p><ul><li>Edição</li><li>Trilha</li><li>Legenda</li></ul></div></div>
+      <div class="card"><div class="k mono"><span>06</span><span>Marcas</span></div><div><h3>Videomaker mobile</h3><p>Conteúdo vertical para fornecedores, espaços e marcas que vivem de evento.</p><ul><li>Roteiro</li><li>Captação</li><li>Edição</li></ul></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="social">
+  <div class="wrap"><div class="eyebrow mono">Mensagens depois da festa</div><h2 style="margin-bottom:8vh">O que chega <em>no direct</em>.</h2></div>
+  <div class="marq" id="mq1"></div>
+  <div class="marq rev" id="mq2"></div>
+</section>
+
+<section class="anchor">
+  <h2 class="anc"><span class="l">A festa passa.</span><span class="l"><em>O que você sentiu,</em></span><span class="l">fica.</span></h2>
+</section>
+
+<section class="cta" id="contato">
+  <div class="wrap">
+    <div class="eyebrow mono">● Últimas datas 2026 / 2027</div>
+    <h2>Vamos gravar<br>a <em>sua</em> noite?</h2>
+    <div class="row">
+      <p>Me conte a data, o local e o tipo de evento. Respondo pelo direct com disponibilidade e os formatos de cobertura.</p>
+      <a class="btn pulse mag" href="https://ig.me/m/beatrizrocha.storymaker" target="_blank"><span class="dot"></span>Reservar minha data</a>
+    </div>
+  </div>
+  <div class="bigmarq"><div class="marq" id="mq3"></div><div class="marq" id="mq4"></div></div>
+</section>
+<footer class="mono"><span>Beatriz Rocha — Storymaker</span><span>Fortaleza · CE</span><a href="https://www.instagram.com/beatrizrocha.storymaker" target="_blank">@beatrizrocha.storymaker ↗</a></footer>
+
+<div class="mobcta"><a class="btn pulse" href="https://ig.me/m/beatrizrocha.storymaker" target="_blank"><span class="dot"></span>Reservar minha data</a></div>
+
+<div id="lb"><button class="x" aria-label="Fechar">✕</button><div class="story" id="lbs"><div class="bars" id="lbb"></div><div class="who"><img src="media/avatar.jpg" alt="">beatrizrocha.storymaker</div><div id="lbm" style="position:absolute;inset:0"></div><div class="nav"><div data-d="-1"></div><div data-d="1"></div></div><button class="snd" id="snd">🔊 som</button></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover)').matches;
+gsap.registerPlugin(ScrollTrigger);
+
+/* marquees */
+const deps=["Espaço reservado para depoimento real","Cole aqui um print do destaque “Feed Back”","Depoimento de noiva — substituir","Depoimento de mãe de debutante — substituir"];
+function fill(id,arr){const el=document.getElementById(id);const h=arr.map(t=>`<div class="dm ph"><div class="h mono"><b></b>cliente · direct</div><p>${t}</p></div>`).join('');el.innerHTML=h+h;}
+fill('mq1',deps);fill('mq2',[...deps].reverse());
+{const mk=w=>{const h=w.map((x,i)=>`<span class="${i%2?'o':''}">${x}</span><span class="dot">●</span>`).join('');return h+h+h};document.getElementById('mq3').innerHTML=mk(["Casamentos","15 anos","Ao vivo","1 aninho"]);document.getElementById('mq4').innerHTML=mk(["Fortaleza","Stories","Reels","@beatrizrocha.storymaker"]);}
+
+/* split words */
+document.querySelectorAll('.split').forEach(el=>{el.innerHTML=el.innerHTML.split(/(<em>.*?<\/em>|\s+)/).filter(s=>s&&s.trim()).map(w=>`<span class="word"><span>${w}</span></span>`).join(' ');});
+document.querySelectorAll('.scrub').forEach(el=>{el.innerHTML=el.innerHTML.split(/(<em>.*?<\/em>|\s+)/).filter(s=>s&&s.trim()).map(w=>`<span class="w">${w}</span>`).join(' ');});
+
+/* lenis */
+let lenis;
+if(!RM){lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
+
+/* HUD timecode + progress */
+const hudtc=document.getElementById('hudtc'),prog=document.getElementById('prog');const t0=performance.now();
+(function tick(){const s=(performance.now()-t0)/1000,f=Math.floor((s%1)*30),p=n=>String(n).padStart(2,'0');hudtc.textContent=`${p(Math.floor(s/3600))}:${p(Math.floor(s/60)%60)}:${p(Math.floor(s)%60)}:${p(f)}`;requestAnimationFrame(tick)})();
+addEventListener('scroll',()=>{document.body.classList.toggle('scrolled',scrollY>60);prog.style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+
+/* preloader */
+function intro(){
+  document.body.classList.remove('loading');
+  const tl=gsap.timeline();
+  tl.from('.hero .mask h1',{scale:1.25,opacity:0,filter:'blur(20px)',duration:1.6,ease:'expo.out'})
+    .from('.hero .tag .word>span',{yPercent:110,duration:1,stagger:.06,ease:'expo.out'},'-=1.1')
+    .from('.hero .right>*,.hero .top>*',{y:24,opacity:0,duration:.9,stagger:.08,ease:'power3.out'},'-=.8')
+    .from('nav',{opacity:0,duration:.8},'-=.8');
+}
+if(RM){document.getElementById('pre').remove();intro();}
+else{
+  const tcEl=document.getElementById('tc');const o={v:0};
+  const pl=gsap.timeline();
+  pl.to(o,{v:3,duration:1.5,ease:'power2.inOut',onUpdate:()=>{const s=o.v;tcEl.textContent=`00:00:${String(Math.floor(s)).padStart(2,'0')}`}},0)
+    .to('#pre .bars i',{width:'100%',duration:.5,stagger:.5,ease:'none'},0)
+    .to('.curtain',{scaleY:1,duration:.55,ease:'power3.in'})
+    .set('#pre',{display:'none'})
+    .set('.curtain',{transformOrigin:'top'})
+    .to('.curtain',{scaleY:0,duration:.7,ease:'expo.out'})
+    .add(intro,'-=.5');
+}
+
+/* hero mask zoom on scroll */
+if(!RM){
+  gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=150%',scrub:1,pin:true}})
+    .to('.hero .over,.scrollhint',{opacity:0,y:-60,duration:.25},0)
+    .to('.hero .mask',{scale:12,ease:'power2.in',duration:.7},0)
+    .to('.hero .mask',{opacity:0,duration:.15},.6)
+    .to('.hero video',{filter:'brightness(.35) blur(6px)',scale:1.08,duration:.25},.75);
+}
+
+/* manifesto word scrub */
+gsap.to('.scrub .w',{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'.manif .txt',start:'top 75%',end:'bottom 45%',scrub:true}});
+gsap.fromTo('[data-par]',{y:80,rotate:-4},{y:-80,rotate:3,ease:'none',scrollTrigger:{trigger:'.manif',start:'top bottom',end:'bottom top',scrub:true}});
+gsap.to('.manif .story .bars i',{width:'100%',stagger:1,duration:1,ease:'none',repeat:-1});
+
+/* process: pinned horizontal timeline */
+const track=document.querySelector('.track');
+function dist(el){return el.scrollWidth-innerWidth}
+if(!RM){
+  const ph=document.querySelector('.playhead');
+  const clips=[...document.querySelectorAll('.clip')],pc=document.getElementById('pc');
+  const setOn=p=>{const k=Math.min(clips.length-1,Math.floor(p*clips.length*.999));clips.forEach((c,i)=>c.classList.toggle('on',i===k));pc.innerHTML=String(k+1).padStart(2,'0')+'<small> / 05</small>'};setOn(0);
+  gsap.timeline({scrollTrigger:{trigger:'.proc',start:'top top',end:()=>'+='+Math.max(2400,dist(track)*2.2),pin:true,scrub:1,invalidateOnRefresh:true,onUpdate:s=>setOn(s.progress)}})
+    .to(track,{x:()=>-dist(track),ease:'none'},0)
+    .to(ph,{left:()=>innerWidth*.55,ease:'none'},0);
+}
+/* portfolio horizontal */
+const reel=document.getElementById('reel');
+if(!RM){
+  const rc=document.getElementById('rc'),rbar=document.getElementById('rbar'),n=reel.children.length;
+  gsap.to(reel,{x:()=>-dist(reel),ease:'none',scrollTrigger:{trigger:'.port',start:'top top',end:()=>'+='+Math.max(2600,dist(reel)*2.2),pin:true,scrub:1,invalidateOnRefresh:true,onUpdate:s=>{rbar.style.width=s.progress*100+'%';rc.innerHTML=String(Math.min(n,1+Math.floor(s.progress*n))).padStart(2,'0')+'<small> / 0'+n+'</small>'}}});
+  gsap.to('#mq3',{xPercent:-33.3,ease:'none',scrollTrigger:{trigger:'.cta',start:'top bottom',end:'bottom top',scrub:.6}});
+  gsap.fromTo('#mq4',{xPercent:-33.3},{xPercent:0,ease:'none',scrollTrigger:{trigger:'.cta',start:'top bottom',end:'bottom top',scrub:.6}});
+}
+
+/* reveal headings */
+gsap.utils.toArray('section h2:not(.anc)').forEach(h=>gsap.from(h,{y:70,opacity:0,filter:'blur(10px)',duration:1.2,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 85%'}}));
+gsap.from('.card',{y:60,opacity:0,duration:1,stagger:.08,ease:'expo.out',scrollTrigger:{trigger:'.cards',start:'top 80%'}});
+
+/* anchor phrase */
+gsap.from('.anc .l',{yPercent:120,opacity:0,rotate:4,stagger:.25,ease:'power3.out',scrollTrigger:{trigger:'.anchor',start:'top 70%',end:'center center',scrub:1}});
+
+/* background color shift */
+ScrollTrigger.create({trigger:'.anchor',start:'top 60%',end:'bottom 40%',onToggle:s=>document.body.style.background=s.isActive?'#3a0f26':''});
+ScrollTrigger.create({trigger:'.cta',start:'top 60%',onToggle:s=>document.body.style.background=s.isActive?'#1f0f1b':''});
+
+/* hover play */
+document.querySelectorAll('#reel .story').forEach(s=>{const v=s.querySelector('video');
+  s.addEventListener('mouseenter',()=>{v&&v.play().catch(()=>{});cur.classList.add('big')});
+  s.addEventListener('mouseleave',()=>{v&&v.pause();cur.classList.remove('big')});
+});
+/* autoplay visible videos on touch devices */
+if(!fine){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.5});document.querySelectorAll('#reel video').forEach(v=>io.observe(v));}
+
+/* lightbox stories */
+const items=[...document.querySelectorAll('#reel .story')].map(s=>({v:s.dataset.v,i:s.dataset.i,c:s.querySelector('.cap').innerHTML}));
+const lb=document.getElementById('lb'),lbm=document.getElementById('lbm'),lbb=document.getElementById('lbb');let idx=0,tw,muted=false;
+lbb.innerHTML=items.map(()=>'<span><i></i></span>').join('');
+function show(n){idx=(n+items.length)%items.length;tw&&tw.kill();const it=items[idx];
+  lbb.querySelectorAll('i').forEach((b,k)=>gsap.set(b,{width:k<idx?'100%':'0%'}));
+  lbm.innerHTML=it.v?`<video src="${it.v}" autoplay playsinline ${muted?'muted':''} style="width:100%;height:100%;object-fit:cover"></video>`:`<img src="${it.i}" style="width:100%;height:100%;object-fit:cover">`;
+  lbm.insertAdjacentHTML('beforeend',`<div class="cap" style="position:absolute;left:16px;right:16px;bottom:60px;font-family:'Instrument Serif';font-size:30px;line-height:1.05;text-shadow:0 2px 20px #000">${it.c}</div>`);
+  const bar=lbb.querySelectorAll('i')[idx];const v=lbm.querySelector('video');
+  const go=d=>{tw=gsap.to(bar,{width:'100%',duration:d,ease:'none',onComplete:()=>show(idx+1)})};
+  if(v){v.addEventListener('loadedmetadata',()=>go(v.duration),{once:true})}else go(5);
+}
+document.querySelectorAll('#reel .story').forEach((s,k)=>s.addEventListener('click',()=>{lb.classList.add('on');lenis&&lenis.stop();show(k)}));
+lb.querySelectorAll('.nav div').forEach(d=>d.addEventListener('click',()=>show(idx+ +d.dataset.d)));
+function close(){lb.classList.remove('on');lbm.innerHTML='';tw&&tw.kill();lenis&&lenis.start()}
+lb.querySelector('.x').onclick=close;addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1)});
+document.getElementById('snd').onclick=e=>{e.stopPropagation();muted=!muted;const v=lbm.querySelector('video');if(v)v.muted=muted;e.target.textContent=muted?'🔇 mudo':'🔊 som'};
+
+/* cursor + magnetic + tilt */
+const cur=document.getElementById('cur');
+if(fine){
+  const xTo=gsap.quickTo(cur,'x',{duration:.35,ease:'power3'}),yTo=gsap.quickTo(cur,'y',{duration:.35,ease:'power3'});
+  addEventListener('mousemove',e=>{xTo(e.clientX);yTo(e.clientY)});
+  document.querySelectorAll('.btn').forEach(b=>{
+    b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.3,y:(e.clientY-r.top-r.height/2)*.4,duration:.4,ease:'power3'})});
+    b.addEventListener('mouseleave',()=>gsap.to(b,{x:0,y:0,duration:.8,ease:'elastic.out(1,.4)'}));
+  });
+  document.querySelectorAll('.card').forEach(c=>{
+    c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;c.style.setProperty('--x',px*100+'%');c.style.setProperty('--y',py*100+'%');gsap.to(c,{rotateY:(px-.5)*10,rotateX:(.5-py)*10,transformPerspective:900,duration:.5})});
+    c.addEventListener('mouseleave',()=>gsap.to(c,{rotateX:0,rotateY:0,duration:.8,ease:'power3'}));
+  });
+}
+addEventListener('load',()=>ScrollTrigger.refresh());
+</script>
+</body>
+</html>

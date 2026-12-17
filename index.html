@@ -217,9 +217,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   .hud .tc{display:none}
   nav a.mono.hide{display:none}
   .scrollhint{display:none}
-  .hero .top{flex-direction:column;gap:6px;font-size:10px}
-  .hero .mask{padding-top:22vh}
-  .hero .mask h1{font-size:27vw}
+  .hero .top{visibility:hidden}
+  .hero .mask{padding-top:max(108px,15vh)}
+  .hero .mask h1{font-size:min(27vw,13vh)}
   .mobcta{opacity:0;transform:translateY(120%);transition:opacity .5s var(--ease),transform .5s var(--ease)}
   body.scrolled .mobcta{opacity:1;transform:none}
   .hero .over{padding-bottom:110px}
